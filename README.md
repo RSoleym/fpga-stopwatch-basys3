@@ -1,5 +1,4 @@
-Stopwatch
-
+Project: FPGA-Stopwatch
 
 Author: Ramtin Soleymani
 
@@ -9,6 +8,14 @@ This project applies a digital stopwatch coded in System Verilog, on the Vivado 
 
 The stopwatch counts seconds from 00 to 59. Once the seconds reach 59, the seconds counter resets to 0, and the minutes counter increments. When the stopwatch reaches the maximum time of 99 minutes and 59 seconds, it enters something called an IDLE state, where the displayed time is frozen at 9959 and can only be changed by clicking either the FPGA Boards reset button, or the built-in stopwatch reset button.
 
+This project also implements a block-level UVM verification environment for time_count.sv.
+
+The UVM environment verifies, if the rtl level design has correct counter behaviour, including:
+- Proper seconds and minutes incrementation under RUN and IDLE conditions
+- Correct handling of reset
+- Detection of the maximum allowed time (99:59) using a max_reached flag
+
+The scoreboard reports information based on the results of the DUT using the monitor. If the DUT (time_counter) did not give the desired results, we will see an error, however if it did execute correctly we'll see a notification stating the process was correct for that certain behaviour. 
 
 LED Indicators:
 

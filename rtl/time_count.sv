@@ -34,7 +34,7 @@ module time_count
     output logic max_reached
     );
    
-    logic [$clog2(TICKS_PER_SEC) - 1:0] clk_counter;
+    logic [$clog2(TICKS_PER_SEC > 1 ? TICKS_PER_SEC : 2) - 1:0] clk_counter;
     
 always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n)
